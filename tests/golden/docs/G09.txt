@@ -1,0 +1,15 @@
+PAPELERÍA EJEMPLO SA
+NIF A11111119
+Calle Papel 7, 50003 Zaragoza
+
+FACTURA SIMPLIFICADA FS-2026-004512
+03/11/2026  12:41
+
+2 x Cartucho de tinta negra      12,10    24,20
+1 x Paquete de folios A4         12,10    12,10
+
+TOTAL (IVA incluido)                      36,30 €
+  Base 21 %: 30,00   Cuota: 6,30
+
+Pago: tarjeta
+Gracias por su compra

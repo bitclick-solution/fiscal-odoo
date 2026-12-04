@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Dudas de criterio y preguntas
+    url: https://github.com/bitclick-solution/fiscal-odoo/discussions
+    about: Pregunta cómo tratar un caso o cuenta cómo usas el plugin. Los errores van en un issue con su plantilla.

@@ -1,0 +1,35 @@
+# Cambios
+
+## 1.0.0 (2026-12-04)
+
+- README completo: demo, comparativa, preguntas frecuentes y qué ejecuta y qué envía cada pieza.
+- Odoo 19 de demostración en Docker (`tests/odoo-demo`), con una empresa de prueba y un usuario que trabaja en español.
+- `mcp-local` instala `bitclick-odoo-mcp` 1.6.0, la edición comunitaria de `odoo-mcp` que mantiene Bitclick, en lugar de `odoo-mcp` 1.3.0. Las notas del chatter conservan los saltos de línea.
+- `mcp-local` comprueba la conexión leyendo Odoo, porque `--health` no conecta con Odoo, y respeta `ODOO_LOCALE` si lo defines.
+- `data/tratamiento.json` guarda el nombre de cada impuesto en inglés y en español. El perfil acepta cualquiera de los dos, porque un Odoo con el usuario en español puede mostrar los nombres en inglés.
+- Las dudas van a Discussions y los errores, a issues con su plantilla.
+- Reglas comunes nuevas: los ids de Odoo no son códigos de cuenta, el permiso se pide para todas las escrituras (también la nota del chatter) y la nota va en texto plano.
+- Cuenta 410 (acreedores por prestaciones de servicios) en la guía de cuentas del PGC.
+
+## 0.9.0 (sin publicar)
+
+- Extensiones `mcp-local` (instala `odoo-mcp` con su asistente) y `mcp-connect` (conecta MCP Connect), con instaladores para Windows, Linux y macOS.
+- Avisos de productos de pago solo en momentos de fricción, como máximo uno por sesión y siempre con la alternativa gratuita. Cada aviso se identifica como publicidad de Bitclick.
+- Pie para la comunidad tras los entregables grandes.
+- Repositorio en `bitclick-solution/fiscal-odoo`.
+
+## 0.5.0 (sin publicar)
+
+- Plugin empaquetado como `fiscal-odoo` en el marketplace `bitclick`: `.claude-plugin/plugin.json` y `marketplace.json`. Los perfiles se guardan en `~/.config/fiscal-odoo/`.
+- Instaladores y desinstaladores para Windows (`install.ps1`) y Linux o macOS (`install.sh`).
+- Regla común: nota en el chatter de cada registro que Claude crea o corrige, si el servidor MCP lo permite.
+- Documentos del repositorio: licencia MIT, seguridad y guía para contribuir.
+- Comprobaciones locales con `scripts/comprobar.py`.
+- Servidor MCP simulado (`tests/modos/`) para probar la detección de los modos sin MCP, de lectura y con escrituras.
+
+## 0.1.0 (sin publicar)
+
+- Skills `fiscal-odoo`, `fiscal-perfil`, `fiscal-facturas`, `fiscal-conciliacion`, `fiscal-modelos` y `fiscal-cierre`.
+- `data/tratamiento.json` con 25 casos fiscales de la localización española de Odoo.
+- `data/normativa.json` verificado en el BOE el 2026-12-04.
+- Conjunto de 12 facturas sintéticas con su resultado esperado.

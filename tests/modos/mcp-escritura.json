@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "odoo": {
+      "command": "python",
+      "args": ["tests/modos/mcp_simulado.py", "--modo", "escritura"]
+    }
+  }
+}

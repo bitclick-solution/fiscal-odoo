@@ -1,0 +1,26 @@
+Example Cloud Inc.
+100 Market Street
+San Francisco, CA 94105
+United States
+
+Invoice
+Invoice number: EC-884213
+Date of issue: October 5, 2026
+Date due: October 5, 2026
+
+Bill to
+Empresa Ejemplo SL
+Calle Mayor 10
+50001 Zaragoza
+Spain
+ES VAT ESB12345674
+
+Description                          Qty     Unit price      Amount
+API usage, September 2026             1         $20.00       $20.00
+
+Subtotal                                                     $20.00
+Tax                                                           $0.00
+Total                                                        $20.00
+Amount due                                               $20.00 USD
+
+Paid on October 5, 2026

@@ -1,0 +1,37 @@
+# Odoo 19 desechable con la localización española y datos de demostración.
+# Sirve para probar el plugin con un Odoo real. Nunca lo uses con datos reales.
+#
+# Arranca:  docker compose -f tests/odoo-demo/compose.yaml up -d
+# El primer arranque crea la base de datos «demo» y tarda varios minutos.
+# Odoo queda en http://127.0.0.1:8169 con el usuario admin y la contraseña admin.
+# Después, ejecuta tests/odoo-demo/preparar.py para dejar lista la empresa de prueba.
+# Para conectarlo, usa la extensión mcp-local con ODOO_LOCALE=es_ES: el usuario
+# de prueba trabaja en español.
+#
+# Borra todo:  docker compose -f tests/odoo-demo/compose.yaml down -v
+name: fiscal-odoo-demo
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      POSTGRES_DB: postgres
+    volumes:
+      - db:/var/lib/postgresql/data
+
+  odoo:
+    image: odoo:19.0
+    depends_on:
+      - db
+    ports:
+      - "127.0.0.1:8169:8069"
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+    command: -- -d demo -i base,contacts,account,l10n_es --with-demo
+
+volumes:
+  db:

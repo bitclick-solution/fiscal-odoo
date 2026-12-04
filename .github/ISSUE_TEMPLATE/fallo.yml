@@ -1,0 +1,32 @@
+name: Fallo del plugin
+description: La instalación, una skill o un script no funcionan como se espera.
+labels: ["fallo"]
+body:
+  - type: markdown
+    attributes:
+      value: "**No pegues datos reales** ni credenciales."
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducirlo
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Qué esperabas y qué pasó
+    validations:
+      required: true
+  - type: dropdown
+    id: modo
+    attributes:
+      label: Modo
+      options:
+        - Sin MCP
+        - MCP de lectura
+        - MCP con escrituras
+  - type: input
+    id: entorno
+    attributes:
+      label: Entorno
+      placeholder: "Windows 11, Claude Code 2.x, Odoo 19.0"

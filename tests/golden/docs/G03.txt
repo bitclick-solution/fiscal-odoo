@@ -1,0 +1,20 @@
+Example Software Ltd
+1 Example Street, Dublin 2, Ireland
+VAT number: IE1234567T
+
+INVOICE
+Invoice number: IE-2026-55821
+Invoice date: 3 October 2026
+
+Bill to:
+Empresa Ejemplo SL
+Calle Mayor 10, 50001 Zaragoza, Spain
+VAT number: ESB12345674
+
+Description                                   Qty    Amount (EUR)
+Business plan, October 2026                    1         200.00
+
+Subtotal                                                 200.00
+VAT 0% (Reverse charge - Article 196,
+Council Directive 2006/112/EC)                             0.00
+Total due (EUR)                                          200.00

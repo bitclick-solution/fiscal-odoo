@@ -1,0 +1,38 @@
+name: Error de criterio fiscal
+description: El plugin propone un caso fiscal, una cuenta o una casilla incorrectos.
+labels: ["criterio fiscal"]
+body:
+  - type: markdown
+    attributes:
+      value: "**No pegues datos reales.** Sustituye NIF, nombres e importes por valores ficticios."
+  - type: textarea
+    id: documento
+    attributes:
+      label: Documento
+      description: Describe la factura o el movimiento (tipo de operación, país del emisor, leyendas de IVA), sin datos reales.
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Qué propuso el plugin
+    validations:
+      required: true
+  - type: textarea
+    id: correcto
+    attributes:
+      label: Qué debería proponer
+    validations:
+      required: true
+  - type: input
+    id: fuente
+    attributes:
+      label: Fuente
+      description: Artículo, consulta vinculante de la DGT o instrucciones del modelo.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de Odoo y del plugin
+      placeholder: "Odoo 19.0, plugin 0.5.0"

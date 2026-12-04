@@ -1,0 +1,22 @@
+Example Cloud Inc.
+100 Market Street
+San Francisco, CA 94105
+United States
+
+Receipt
+Receipt number: 2291-4410
+Invoice number: EC-884213
+Date paid: October 5, 2026
+Payment method: card
+
+Bill to
+Empresa Ejemplo SL
+Calle Mayor 10, 50001 Zaragoza, Spain
+
+Description                          Qty                     Amount
+API usage, September 2026             1                      $20.00
+
+Total                                                        $20.00
+Amount paid                                              $20.00 USD
+
+Thank you for your payment.

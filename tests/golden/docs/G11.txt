@@ -1,0 +1,19 @@
+EMPRESA EJEMPLO SL
+NIF: B12345674 (NIF-IVA ESB12345674)
+Calle Mayor 10, 50001 Zaragoza, España
+
+FACTURA FAC-2026-0091
+Fecha: 30/10/2026
+
+Cliente:
+Beispiel GmbH
+USt-IdNr.: DE123456788
+Beispielstraße 1, 10115 Berlin, Alemania
+
+Concepto                                                   Importe
+Desarrollo de integración a medida, octubre 2026           900,00 €
+
+Base imponible                                             900,00 €
+IVA: operación con inversión del sujeto pasivo,
+art. 196 Directiva 2006/112/CE                               0,00 €
+TOTAL                                                      900,00 €

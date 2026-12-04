@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Perfiles y datos de empresas reales: nunca en el repositorio
+perfil*.json
+!templates/perfil.ejemplo.json
+*.n43
+*.q43
+extractos/
+facturas/
+
+# Lista privada de check_privado.py
+lista-privada.txt
+privado/
+
+# Resultados de evaluaciones locales
+resultados*.json
+
+# Sistema
+.DS_Store
+Thumbs.db

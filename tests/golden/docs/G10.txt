@@ -1,0 +1,21 @@
+NUBE IBÉRICA SOFTWARE SL
+NIF: B76543214
+Calle Ejemplo 1, 28001 Madrid
+
+FACTURA
+Número: NI-2026-1077
+Fecha de expedición: 01/11/2026
+
+Cliente:
+Otra Empresa Ejemplo SL
+NIF: B87654323
+Calle Otra 4, 28002 Madrid
+
+Concepto                                        Importe
+Suscripción plan Equipo, noviembre 2026           49,00 €
+
+Base imponible                                    49,00 €
+IVA 21 %                                          10,29 €
+TOTAL                                             59,29 €
+
+Forma de pago: tarjeta.

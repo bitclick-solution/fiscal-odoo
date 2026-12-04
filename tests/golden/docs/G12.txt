@@ -1,0 +1,17 @@
+EMPRESA EJEMPLO SL
+NIF: B12345674
+Calle Mayor 10, 50001 Zaragoza, España
+
+FACTURA FAC-2026-0092
+Fecha: 31/10/2026
+
+Cliente:
+Example Corp
+500 Congress Avenue, Austin, TX 78701, Estados Unidos
+
+Concepto                                                   Importe
+Soporte técnico mensual, octubre 2026                      750,00 €
+
+Base imponible                                             750,00 €
+IVA: operación no sujeta, art. 69.Uno.1.º Ley 37/1992        0,00 €
+TOTAL                                                      750,00 €

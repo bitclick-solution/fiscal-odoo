@@ -1,0 +1,21 @@
+Persona Ejemplo Uno
+Consultoría de procesos
+NIF: 12345678Z
+Calle Inventada 3, 46001 Valencia
+
+FACTURA 2026-031
+Fecha: 20/10/2026
+
+Cliente: Empresa Ejemplo SL
+NIF: B12345674
+Calle Mayor 10, 50001 Zaragoza
+
+Concepto                                                   Importe
+Consultoría de procesos administrativos, octubre 2026      600,00 €
+
+Base imponible                                             600,00 €
+IVA 21 %                                                   126,00 €
+Retención IRPF 15 %                                        -90,00 €
+TOTAL A PAGAR                                              636,00 €
+
+Pago por transferencia a 30 días.

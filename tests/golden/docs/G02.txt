@@ -1,0 +1,24 @@
+PREVENCIÓN EJEMPLO SL
+Servicio de prevención ajeno
+NIF: B23456783
+Avenida Ficticia 5, 41001 Sevilla
+
+FACTURA N.º PE/2026/0877
+Fecha: 15/10/2026
+
+Facturar a:
+Empresa Ejemplo SL - NIF B12345674
+Calle Mayor 10, 50001 Zaragoza
+
+Descripción                                              Base      IVA      Cuota
+Especialidades técnicas (seguridad, higiene,
+ergonomía y psicosociología), 4T 2026                  300,00 €   21 %    63,00 €
+Vigilancia de la salud: reconocimientos médicos
+de 3 trabajadores                                      180,00 €   Exenta    0,00 €
+  (Operación exenta de IVA, art. 20.Uno.3.º Ley 37/1992)
+
+Base imponible total                                   480,00 €
+Cuota de IVA                                            63,00 €
+TOTAL FACTURA                                          543,00 €
+
+Vencimiento: 15/11/2026. Domiciliación bancaria.

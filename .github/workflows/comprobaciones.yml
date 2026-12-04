@@ -1,0 +1,26 @@
+# Comprobaciones del repositorio. Solo se ejecuta a mano (workflow_dispatch):
+# no se activa con cada push.
+name: Comprobaciones
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Skills
+        run: python scripts/validar_skills.py
+      - name: Conjunto de prueba
+        run: python scripts/validar_golden.py
+      - name: Datos privados
+        env:
+          PRIVADO_LISTA: ${{ secrets.PRIVADO_LISTA }}
+        run: python scripts/check_privado.py --estricto

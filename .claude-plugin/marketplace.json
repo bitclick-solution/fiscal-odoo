@@ -1,0 +1,26 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "bitclick",
+  "owner": {
+    "name": "Bitclick",
+    "url": "https://github.com/bitclick-solution"
+  },
+  "metadata": {
+    "description": "Plugins de Claude Code de Bitclick para empresas españolas."
+  },
+  "plugins": [
+    {
+      "name": "fiscal-odoo",
+      "source": "./",
+      "description": "Contabilidad e impuestos de empresas españolas en Odoo: facturas, conciliación, modelos 303, 111 y 349, y cierre del trimestre.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Bitclick",
+        "url": "https://github.com/bitclick-solution"
+      },
+      "category": "productivity",
+      "homepage": "https://github.com/bitclick-solution/fiscal-odoo",
+      "keywords": ["odoo", "contabilidad", "fiscalidad", "iva", "modelo-303", "espana"]
+    }
+  ]
+}

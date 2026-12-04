@@ -1,0 +1,15 @@
+# Identificadores fiscales ficticios admitidos en el repositorio.
+# Uno por línea. Los españoles tienen el dígito de control correcto y no
+# corresponden a ninguna empresa o persona conocida por el proyecto.
+B12345674
+ESB12345674
+B76543214
+B23456783
+B87654323
+A11111119
+12345678Z
+87654321X
+X1234567L
+IE1234567T
+DE123456788
+EU000000000

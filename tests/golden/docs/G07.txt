@@ -1,0 +1,19 @@
+Persona Ejemplo Tres
+NIE: X1234567L
+Calle Mayor 12, 50001 Zaragoza
+
+FACTURA A-2026-11
+Fecha: 01/11/2026
+
+Arrendatario: Empresa Ejemplo SL
+NIF: B12345674
+Calle Mayor 10, 50001 Zaragoza
+
+Concepto                                                      Importe
+Arrendamiento del local comercial de Calle Mayor 10, bajo,
+50001 Zaragoza. Mensualidad de noviembre de 2026              800,00 €
+
+Base imponible                                                800,00 €
+IVA 21 %                                                      168,00 €
+Retención IRPF 19 % (arrendamiento de inmueble urbano)       -152,00 €
+TOTAL A PAGAR                                                 816,00 €

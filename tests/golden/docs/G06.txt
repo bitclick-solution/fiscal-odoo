@@ -1,0 +1,23 @@
+NOTARÍA EJEMPLO
+Persona Ejemplo Dos, notario
+NIF: 87654321X
+Plaza Supuesta 2, 50002 Zaragoza
+
+FACTURA N-2026/1290
+Fecha: 22/10/2026
+Protocolo: 1.523
+
+Cliente: Empresa Ejemplo SL - NIF B12345674
+Calle Mayor 10, 50001 Zaragoza
+
+HONORARIOS
+Elevación a público de acuerdos sociales                   150,00 €
+IVA 21 %                                                    31,50 €
+Retención IRPF 15 %                                        -22,50 €
+
+SUPLIDOS (pagados por cuenta del cliente)
+Tasas del Registro Mercantil                                45,00 €
+
+Base imponible honorarios                                  150,00 €
+Total suplidos                                              45,00 €
+TOTAL A PAGAR                                              204,00 €
