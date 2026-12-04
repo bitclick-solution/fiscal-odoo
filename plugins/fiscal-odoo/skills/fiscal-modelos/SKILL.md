@@ -3,9 +3,13 @@ name: fiscal-modelos
 description: "Prepara, cuadra y contabiliza los modelos 303 (IVA), 111 (retenciones de IRPF) y 349 (operaciones intracomunitarias) de una empresa española con los datos de Odoo: calcula las casillas desde las etiquetas de los impuestos, compara lo presentado con Odoo y encuentra cada diferencia, crea el asiento de liquidación y concilia el pago. Úsala cuando el usuario hable del 303, el 111 o el 349, de cuadrar un trimestre, de un asiento de liquidación de IVA o de IVA que no se dedujo."
 argument-hint: "[303|111|349] [AAAA-NT]"
 user-invocable: true
+allowed-tools: Read
+version: "1.0.5"
+author: Bitclick
 license: MIT
+compatibility: "Claude Code. Odoo 16 a 19, Community con OCA o Enterprise, con la localización española (l10n_es). Para leer Odoo y crear borradores necesita un servidor MCP de Odoo; sin él, trabaja con los documentos que aporte el usuario."
+tags: [odoo, spain, vat, tax-returns, iva, modelo-303]
 metadata:
-  version: "1.0.4"
   category: contabilidad
 ---
 
@@ -13,14 +17,11 @@ metadata:
 
 Esta skill cubre el ciclo de una declaración: preparar los datos, compararlos con Odoo, contabilizar el resultado y comprobar el pago.
 
+## Overview
+
 **Importante:** Claude no presenta modelos ante la AEAT y no decide entre rectificar o compensar. Presenta el usuario o su gestor en la sede electrónica. Antes de citar un plazo o una casilla, compruébalo en `../../data/normativa.json` o en la fuente.
 
-## Requisitos previos
-
-- Perfil de la empresa con `fiscal.modelos`, `fiscal.periodicidad_303`, las cuentas de IVA y retenciones y el diario de operaciones varias.
-- Facturas del periodo registradas y banco conciliado. Si no, recorre antes `fiscal-facturas` y `fiscal-conciliacion`.
-
-## Modelos
+### Modelos
 
 | Modelo | Qué es | Periodicidad habitual | Cuándo aplica |
 |---|---|---|---|
@@ -33,7 +34,15 @@ Esta skill cubre el ciclo de una declaración: preparar los datos, compararlos c
 
 Los plazos del 303 y del 111 están en `normativa.json`. Con domiciliación bancaria el plazo termina antes: compruébalo en el calendario del contribuyente de la AEAT.
 
-## Calcular las casillas desde Odoo
+## Prerequisites
+
+- Perfil de la empresa con `fiscal.modelos`, `fiscal.periodicidad_303`, las cuentas de IVA y retenciones y el diario de operaciones varias.
+- Facturas del periodo registradas y banco conciliado. Si no, recorre antes `fiscal-facturas` y `fiscal-conciliacion`.
+- Lee la normativa y los datos del plugin con `Read`.
+
+## Instructions
+
+### Calcular las casillas desde Odoo
 
 Cada impuesto de `l10n_es` lleva etiquetas con la casilla que alimenta, como `mod303[28]` o `mod111[09]`. Úsalas en lugar de una tabla fija:
 
@@ -59,7 +68,7 @@ El resto de casillas (totales, resultado, compensaciones) las calcula el formula
 
 El fichero `.txt` de la declaración (formato de ancho fijo) sirve solo como comprobación. No lo decodifiques a ciegas: pide al usuario las casillas del PDF presentado.
 
-## Cuadrar Odoo con lo presentado
+### Cuadrar Odoo con lo presentado
 
 Usa este procedimiento cuando lo que calcula Odoo difiere de la declaración presentada o preparada por el gestor.
 
@@ -77,7 +86,7 @@ Usa este procedimiento cuando lo que calcula Odoo difiere de la declaración pre
    - Factura declarada que no está en el periodo: posible error de la declaración. Avisa.
 6. **Repite el cálculo** tras corregir. La diferencia entre Odoo y lo presentado debe quedar explicada por completo.
 
-## Asiento de liquidación del 303
+### Asiento de liquidación del 303
 
 Haz el asiento **con las cifras presentadas**, no con las de Odoo, para que el pago concilie exactamente:
 
@@ -91,14 +100,14 @@ Haz el asiento **con las cifras presentadas**, no con las de Odoo, para que el p
 - Si el resultado sale a compensar o a devolver, el saldo va a 4700 en lugar de 4750.
 - Las diferencias que quedan en 472 y 477 son saldos reales que se arrastran. Anótalos para el periodo siguiente.
 
-## Conciliar el pago
+### Conciliar el pago
 
 1. El usuario importa el cargo bancario del modelo y lo asienta contra 4750.
 2. Concilia los dos apuntes de 4750 (cargo y liquidación) en **Contabilidad > Apuntes contables**: filtra la cuenta, selecciona los dos apuntes y usa **Acción > Conciliar**.
 3. Verifica: los dos apuntes conciliados con el mismo `full_reconcile_id`, saldo de 4750 a cero y banco igual al extracto. Un saldo a cero sin conciliar deja apuntes abiertos.
 4. Para el 111, la cuenta 4751 no suele admitir conciliación: compruébala por saldo. Lo retenido menos lo pagado debe coincidir con lo pendiente.
 
-## IVA no deducido
+### IVA no deducido
 
 Si el cuadre muestra IVA soportado que no se dedujo, hay dos caminos. Decide el usuario con su gestor:
 
@@ -107,25 +116,23 @@ Si el cuadre muestra IVA soportado que no se dedujo, hay dos caminos. Decide el 
 
 Presenta las dos opciones con el importe en juego, sin decidir.
 
-## Modelo 111
+### Modelo 111
 
 - Se declara lo retenido en el periodo. Las retenciones a profesionales van a las casillas 08 y 09 (actividades económicas); las del trabajo, a la 02 y 03 o la 05 y 06. Comprueba con las etiquetas que cada retención está en su casilla.
 - Si una retención aparece después de presentar el 111, hace falta una declaración complementaria. Dilo con el importe y el periodo, y deja que el usuario o su gestor la presenten.
 
-## Modelo 349
+### Modelo 349
 
 Si hay casos `ISP_INTRACOM_S`, `ISP_INTRACOM_G`, `VENTA_UE_S` o `VENTA_UE_G` en el periodo, prepara el listado por operador: NIF-IVA, nombre, clave de operación e importe. Confirma las claves con el gestor. Si el módulo del 349 está instalado, compara con su cálculo.
 
-## Ejemplo
+## Output
 
-Datos ficticios de un 3T:
+- La tabla de casillas: presentado, Odoo y diferencia, con el origen de cada diferencia.
+- El asiento de liquidación en borrador, con las cifras presentadas.
+- El listado del 349 por operador, si aplica.
+- Al final, la lista de comprobación tras presentar.
 
-- Presentado: devengado 2.310,00 €, deducible 420,00 €, resultado 1.890,00 €.
-- Odoo: deducible 441,00 €, resultado 1.869,00 €.
-- Diferencia: 21,00 €. Origen: una factura de 100,00 € con IVA al 21 % registrada en Odoo que no se incluyó en la declaración.
-- Decisión del usuario con su gestor: deducirla en el 4T. Casillas 28 y 29 del 4T aumentadas a mano en 100,00 € y 21,00 €.
-
-## Lista de comprobación tras presentar
+### Lista de comprobación tras presentar
 
 | Comprobación | Esperado |
 |---|---|
@@ -137,6 +144,29 @@ Datos ficticios de un 3T:
 | Operaciones intracomunitarias | 349 revisado si aplica |
 | Banco | Igual al extracto |
 
-## Al terminar
+### Al terminar
 
 Si el trabajo cumple las condiciones de *Pie para la comunidad* de `fiscal-odoo`, añade el pie.
+
+## Error Handling
+
+- Si no puedes leer el informe del modelo en Odoo por permisos, pide al usuario las casillas del PDF, como indica la regla 8 de `fiscal-odoo`.
+- Si una diferencia entre Odoo y lo presentado sigue sin explicar, no la des por cerrada: preséntala al usuario con lo que has comprobado.
+- Si la cuenta 4751 no admite conciliación, compruébala por saldo, como indica el paso 4 de *Conciliar el pago*.
+- Si aparece una retención después de presentar el 111, consulta *Modelo 111*.
+
+## Examples
+
+Datos ficticios de un 3T:
+
+- Presentado: devengado 2.310,00 €, deducible 420,00 €, resultado 1.890,00 €.
+- Odoo: deducible 441,00 €, resultado 1.869,00 €.
+- Diferencia: 21,00 €. Origen: una factura de 100,00 € con IVA al 21 % registrada en Odoo que no se incluyó en la declaración.
+- Decisión del usuario con su gestor: deducirla en el 4T. Casillas 28 y 29 del 4T aumentadas a mano en 100,00 € y 21,00 €.
+
+## Resources
+
+- `../../data/normativa.json`: plazos, tipos y umbrales con fuente y fecha de verificación.
+- `../../data/tratamiento.json`: casillas de cada caso fiscal.
+- `fiscal-facturas` y `fiscal-conciliacion`: registrar las facturas que faltan y conciliar el banco antes de cuadrar.
+- `fiscal-odoo`: reglas comunes de escritura en Odoo y *Pie para la comunidad*.

@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.0.5 (2026-12-04)
+
+- Las seis skills siguen el estándar del marketplace Tons of Skills. La cabecera añade `allowed-tools`, `version`, `author`, `compatibility` y `tags`, y el cuerpo se ordena en siete secciones: Overview, Prerequisites, Instructions, Output, Error Handling, Examples y Resources. Las instrucciones no cambian; cada skill gana un ejemplo y una sección de errores.
+- `allowed-tools` solo concede lectura de ficheros: `Read` en todas las skills y `Glob` en `fiscal-odoo`, `fiscal-perfil` y `fiscal-cierre`. Cada escritura en Odoo sigue necesitando tu permiso.
+- La versión de cada skill pasa de `metadata.version` a `version`. `scripts/validar_skills.py` comprueba los ocho campos, las siete secciones y que la versión coincide con la del plugin.
+
 ## 1.0.4 (2026-12-04)
 
 - Vuelven los avisos de MCP Connect y del Copiloto para Odoo, como anuncios con su enlace y sin pasos de instalación. Siguen identificados como publicidad, como máximo uno por sesión.

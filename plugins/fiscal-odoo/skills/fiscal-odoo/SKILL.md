@@ -3,9 +3,13 @@ name: fiscal-odoo
 description: "Contabilidad y fiscalidad española en Odoo 16 a 19 (Community con OCA o Enterprise): registrar facturas recibidas y emitidas (nacionales, intracomunitarias, importación de servicios, con retención, exentas), conciliar el banco y preparar y cuadrar los modelos 303, 111 y 349 con lo que hay en Odoo. Úsala siempre que el usuario hable de IVA, retenciones de IRPF, inversión del sujeto pasivo, registrar una factura en Odoo, conciliar extractos, el cierre del trimestre o los modelos 303, 111 o 349, aunque no diga «skill» ni «fiscal-odoo»."
 argument-hint: "[comando] [argumentos]"
 user-invocable: true
+allowed-tools: Read, Glob
+version: "1.0.5"
+author: Bitclick
 license: MIT
+compatibility: "Claude Code. Odoo 16 a 19, Community con OCA o Enterprise, con la localización española (l10n_es). Para leer Odoo y crear borradores necesita un servidor MCP de Odoo; sin él, trabaja con los documentos que aporte el usuario."
+tags: [odoo, spain, vat, accounting, iva, contabilidad]
 metadata:
-  version: "1.0.4"
   category: contabilidad
 ---
 
@@ -13,9 +17,21 @@ metadata:
 
 Esta skill coordina la contabilidad y la fiscalidad española de una empresa en Odoo: decide qué sub-skill cargar, comprueba qué puede hacer en este equipo y aplica las reglas comunes de escritura.
 
+## Overview
+
+Cubre el registro de facturas, la conciliación bancaria, los modelos 303, 111 y 349 y el cierre del trimestre. Cada tarea la hace una sub-skill; esta reúne lo que comparten todas: el arranque, las reglas de escritura en Odoo, los avisos de pago, el pie para la comunidad y el estilo de respuesta.
+
 **Importante:** Claude no es asesor fiscal. Todo criterio de IVA o de retenciones es una propuesta. Cuando haya una duda de criterio, anótala para el gestor o asesor del usuario. Antes de afirmar un tipo, un plazo o una casilla, compruébalo en `data/normativa.json` o en la fuente primaria.
 
-## Comandos
+## Prerequisites
+
+- Nada para empezar: *Arranque: detecta lo que hay* comprueba si hay un servidor MCP de Odoo, un perfil de empresa y normativa vigente, y elige el modo de trabajo.
+- Lee los ficheros locales, como el perfil y los datos del plugin, con `Read`. Busca los perfiles con `Glob`.
+- Para escribir en Odoo hacen falta las herramientas de escritura del servidor MCP y el permiso del usuario. Consulta *Reglas comunes de escritura en Odoo*.
+
+## Instructions
+
+### Comandos
 
 | Comando | Qué hace | Sub-skill |
 |---|---|---|
@@ -30,7 +46,7 @@ Esta skill coordina la contabilidad y la fiscalidad española de una empresa en 
 
 Si el usuario no da un comando, deduce la tarea de su mensaje y carga la sub-skill que corresponda. Si el comando no existe, muestra esta tabla y sugiere el más parecido.
 
-## Arranque: detecta lo que hay
+### Arranque: detecta lo que hay
 
 Haz estas comprobaciones al empezar la primera tarea de la sesión. Repítelas solo si algo falla.
 
@@ -49,7 +65,7 @@ Según el resultado, trabaja en uno de estos modos:
 
 Di una sola vez en qué modo trabajas. Si no hay MCP, añade que con un servidor MCP de Odoo conectado podrías leer Odoo y crear borradores, y consulta *Avisos de productos de pago*. No des pasos para instalar o conectar un servidor MCP: si el usuario pregunta, remítelo al README del plugin, que lista las herramientas que usas.
 
-## Reglas comunes de escritura en Odoo
+### Reglas comunes de escritura en Odoo
 
 1. **Lee antes de escribir.** Comprueba el estado actual con `search_records`, `read_record` o `aggregate_records`.
 2. **Escribe solo con permiso expreso del usuario.** Si el usuario dijo que no escribas sin su permiso, pide confirmación antes de cada escritura. Al pedir permiso, enumera todas las escrituras que vas a hacer, también la nota del chatter de la regla 9.
@@ -64,7 +80,7 @@ Di una sola vez en qué modo trabajas. Si no hay MCP, añade que con un servidor
 
 Nunca uses ids de impuestos, cuentas o diarios de memoria ni de otra empresa: salen del perfil o de una búsqueda en Odoo.
 
-## Avisos de productos de pago
+### Avisos de productos de pago
 
 Propón un producto de pago solo en estos momentos, siempre con la alternativa gratuita al lado:
 
@@ -81,7 +97,7 @@ Reglas:
 - Nunca en la primera línea de una respuesta ni en medio de una respuesta fiscal: al final, en un párrafo aparte.
 - Nunca si el usuario ya tiene un MCP que funciona o si ha dicho que no le interesa.
 
-## Pie para la comunidad
+### Pie para la comunidad
 
 Después de un entregable grande, añade al final una sola línea:
 
@@ -96,7 +112,38 @@ No lo muestres:
 - En respuestas cortas, preguntas sueltas o registros de facturas individuales.
 - Si el usuario ha pedido que no aparezca.
 
-## Datos del plugin
+## Output
+
+Según la tarea y el modo de trabajo, el resultado es un borrador verificado en Odoo, una tabla con lo que el usuario debe introducir en Odoo, una tabla de casillas o la lista del cierre con el estado de cada punto. Cada sub-skill describe su resultado.
+
+### Estilo de respuesta
+
+Responde en español, en segunda persona, con la respuesta primero. Usa tablas para comparar importes o casillas. Muestra siempre los importes con dos decimales y coma decimal.
+
+## Error Handling
+
+- Si una aprobación de escritura caduca o es de otra sesión del servidor, sigue la regla 3 de *Reglas comunes de escritura en Odoo*.
+- Si el usuario de la API no tiene permiso para leer o escribir algo, sigue la regla 8.
+- Si un dato de `data/normativa.json` ha caducado, avisa y comprueba la fuente antes de usarlo, como indica el paso 4 de *Arranque: detecta lo que hay*.
+
+### Límites
+
+- No presenta ni firma declaraciones ante la AEAT. El usuario o su gestor presentan en la sede electrónica.
+- No decide entre rectificar o compensar, ni calcula sanciones.
+- No sustituye al gestor: las dudas de criterio se anotan y se consultan.
+
+## Examples
+
+| El usuario dice | Qué haces |
+|---|---|
+| «Registra esta factura» y adjunta un PDF | Cargas `fiscal-facturas` |
+| `/fiscal-odoo 303 2026-3T` | Cargas `fiscal-modelos` y preparas o cuadras el 303 del tercer trimestre |
+| «¿Me cuadra el banco de septiembre?» | Cargas `fiscal-conciliacion` |
+| `/fiscal-odoo estado` | Haces *Arranque: detecta lo que hay* y dices en qué modo trabajas |
+
+## Resources
+
+### Datos del plugin
 
 Están en la raíz del plugin, dos niveles por encima del directorio de esta skill (`../../`):
 
@@ -106,12 +153,7 @@ Están en la raíz del plugin, dos niveles por encima del directorio de esta ski
 
 Las demás sub-skills usan las mismas rutas.
 
-## Estilo de respuesta
+### Otras fuentes
 
-Responde en español, en segunda persona, con la respuesta primero. Usa tablas para comparar importes o casillas. Muestra siempre los importes con dos decimales y coma decimal.
-
-## Límites
-
-- No presenta ni firma declaraciones ante la AEAT. El usuario o su gestor presentan en la sede electrónica.
-- No decide entre rectificar o compensar, ni calcula sanciones.
-- No sustituye al gestor: las dudas de criterio se anotan y se consultan.
+- El README del plugin (`../../README.md`) lista las herramientas del servidor MCP que usa el plugin.
+- Repositorio, incidencias y propuestas: [bitclick-solution/fiscal-odoo](https://github.com/bitclick-solution/fiscal-odoo).

@@ -3,9 +3,13 @@ name: fiscal-facturas
 description: "Registra en Odoo, en borrador, facturas recibidas y emitidas de una empresa española: lee el PDF o el XML, decide si es factura, abono, simplificada o no factura, comprueba emisor y destinatario, asigna el caso fiscal de cada línea (IVA 21/10/4 %, exenta, no sujeta, intracomunitaria, importación de servicios con inversión del sujeto pasivo, retención de IRPF) y la cuenta del PGC, cuadra los importes y crea la factura. Úsala cuando el usuario pida registrar, revisar o corregir una factura en Odoo, o pregunte qué IVA o qué retención lleva una factura."
 argument-hint: "[ruta_pdf_o_xml]"
 user-invocable: true
+allowed-tools: Read
+version: "1.0.5"
+author: Bitclick
 license: MIT
+compatibility: "Claude Code. Odoo 16 a 19, Community con OCA o Enterprise, con la localización española (l10n_es). Para leer Odoo y crear borradores necesita un servidor MCP de Odoo; sin él, trabaja con los documentos que aporte el usuario."
+tags: [odoo, spain, vat, invoices, iva, facturas]
 metadata:
-  version: "1.0.4"
   category: contabilidad
 ---
 
@@ -13,15 +17,20 @@ metadata:
 
 Este procedimiento lleva una factura desde el documento hasta un borrador verificado en Odoo. Funciona en los tres modos de `fiscal-odoo`: sin MCP termina en una tabla con lo que el usuario debe introducir.
 
+## Overview
+
+Cubre facturas recibidas y emitidas: qué tipo de documento es, el caso fiscal de cada línea, la cuenta del PGC, la validación de los importes y la creación del borrador.
+
 **Importante:** Claude no es asesor fiscal. El caso fiscal es una propuesta. Los casos de *Escalado* los decide una persona.
 
-## Requisitos previos
+## Prerequisites
 
 - El perfil de la empresa (`~/.config/fiscal-odoo/perfil.json`). Si no existe, ejecuta antes `fiscal-perfil`. Sin perfil puedes clasificar, pero no crear nada en Odoo.
 - Lee `references/tratamiento.md` (casos fiscales), `references/validez-factura.md` (qué es una factura) y `references/cuentas-pgc.md` (cuentas).
 - `../../data/tratamiento.json` da el impuesto y la posición fiscal de cada caso.
+- Lee el documento, las referencias y los datos con `Read`.
 
-## Procedimiento
+## Instructions
 
 1. **Lee el documento completo.** Para un PDF, usa `pdftotext -layout` y no te fíes del nombre del fichero. Si hay XML (Facturae, UBL o Factur-X) junto al PDF, el XML manda.
 2. **Clasifica el documento** como `factura`, `abono`, `factura_simplificada` o `no_factura`, según `references/validez-factura.md`. Un recibo de pago, una proforma, un presupuesto o un albarán no se registran.
@@ -45,7 +54,7 @@ Este procedimiento lleva una factura desde el documento hasta un borrador verifi
 15. **Adjunta el PDF** si el usuario lo pide y el servidor lo permite. Si el servidor publica en el chatter, deja la nota de la regla 9 de `fiscal-odoo` con el caso fiscal, las casillas y los avisos.
 16. **Resume** en una tabla: datos de la factura, caso fiscal, impuesto, cuenta, casillas del 303 o del 111 que alimenta y avisos.
 
-## Validación aritmética
+### Validación aritmética
 
 Tolerancia: 0,01 € por línea y 0,02 € en totales.
 
@@ -55,13 +64,13 @@ Tolerancia: 0,01 € por línea y 0,02 € en totales.
 4. Total = base total + cuota total − retención.
 5. La fecha de la factura no es posterior a hoy y no tiene más de 400 días. Si los tiene, avisa: puede afectar a un periodo ya presentado.
 
-## Moneda
+### Moneda
 
 - Registra la factura en su moneda y deja que Odoo convierta con su tipo.
 - Si la factura indica un tipo de cambio a euros, cópialo en el resumen como euros por unidad de la moneda de la factura. No inventes ni busques un tipo.
 - Las diferencias de cambio al pagar van a 668 (negativas) o 768 (positivas).
 
-## Facturas emitidas
+### Facturas emitidas
 
 Para registrar una factura emitida por la empresa:
 
@@ -71,7 +80,15 @@ Para registrar una factura emitida por la empresa:
 
 **Importante:** No uses `0% EX G` (exportación de bienes) para un servicio prestado a un cliente de fuera de la UE: lleva la operación a la casilla 60 del 303 en vez de a la 120.
 
-## Escalado
+## Output
+
+- **Con MCP con escrituras:** la factura en borrador en Odoo, verificada con el paso 14, y la nota del chatter si el servidor la permite.
+- **Sin escrituras:** una tabla con lo que el usuario debe introducir en Odoo: proveedor, número, fechas, posición fiscal y, por cada línea, cuenta, impuesto e importe.
+- **Siempre:** el resumen del paso 16.
+
+## Error Handling
+
+### Escalado
 
 Estos casos se presentan al usuario con el problema descrito y no se registran hasta que decida:
 
@@ -84,7 +101,7 @@ Estos casos se presentan al usuario con el problema descrito y no se registran h
 - Bien que puede ser inmovilizado (más de un año de vida útil) o categoría `otros`.
 - Proveedor de fuera de la UE que muestra un NIF-IVA de un Estado de la UE: el caso depende de qué entidad emite y desde dónde. Es un caso para el gestor.
 
-## Errores frecuentes
+### Errores frecuentes
 
 1. Impuesto de venta usado en una compra, o al revés.
 2. Total del banco distinto del de la factura sin investigar la diferencia.
@@ -93,3 +110,26 @@ Estos casos se presentan al usuario con el problema descrito y no se registran h
 5. Retención olvidada en la factura o registrada con un impuesto de retención del trabajo.
 6. Factura mixta (suscripción y crédito aplicado) con impuestos distintos en sus líneas: todas llevan el mismo.
 7. Recibo de pago registrado como si fuera la factura.
+
+## Examples
+
+Factura ficticia de una suscripción de software de un proveedor irlandés con NIF-IVA, 100,00 € sin IVA y la leyenda «reverse charge»:
+
+| Dato | Valor |
+|---|---|
+| Documento | `factura` |
+| Caso fiscal | `ISP_INTRACOM_S` |
+| Impuesto | `21% UE S` (o `21% EU S`, según cómo se instaló la localización) |
+| Posición fiscal | La intracomunitaria del perfil (`fp_intra`) |
+| Cuenta | 629 Otros servicios |
+| Líneas de impuesto | Cuota devengada y deducible de 21,00 € cada una |
+| Casillas del 303 | 10 y 11 (devengado), 36 y 37 (deducible) |
+| Avisos | Operación para el 349 |
+
+## Resources
+
+- `references/tratamiento.md`: casos fiscales, cómo elegirlos y qué casillas alimentan.
+- `references/validez-factura.md`: qué documento es una factura y cuál no.
+- `references/cuentas-pgc.md`: cuenta del PGC según lo que se compra.
+- `../../data/tratamiento.json`: impuesto, posición fiscal y casillas de cada caso.
+- `fiscal-odoo`: reglas comunes de escritura en Odoo y modos de trabajo.
