@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.0.3 (2026-12-04)
+
+- El plugin ya no explica cómo instalar un servidor MCP ni muestra avisos de productos de pago. Si no hay MCP de Odoo, Claude trabaja sin él y dice qué ganaría con uno. Las extensiones y los productos de Bitclick siguen en el README del repositorio.
+- El README del plugin lista las herramientas MCP que usa y dice qué añade a las respuestas: solo una línea que invita a dejar una estrella en GitHub.
+
 ## 1.0.2 (2026-12-04)
 
 - Sección *Privacidad* en el README del plugin: qué datos lee y guarda, y adónde van. `plugin.json` la enlaza con `privacyPolicyUrl`.
