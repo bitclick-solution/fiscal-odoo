@@ -5,7 +5,7 @@ argument-hint: "[nombre_corto_empresa]"
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
   category: contabilidad
 ---
 

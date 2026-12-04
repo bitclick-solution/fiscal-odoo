@@ -45,11 +45,22 @@ Instrucciones en Markdown y datos en JSON. El plugin no incluye hooks, servidore
 - Bitclick no recibe ningún dato: el plugin no tiene servidor propio ni telemetría.
 - Claude lee los ficheros que le indicas, como facturas y extractos. Si conectas un servidor MCP de Odoo, lee tu Odoo y crea borradores a través de él después de que apruebes cada escritura. Esos datos incluyen nombres, NIF y direcciones de tus clientes y proveedores.
 - El plugin guarda el perfil de tu empresa en tu equipo, en `~/.config/fiscal-odoo/perfil.json`: nombre, NIF y configuración contable. No guarda credenciales.
-- Lo que Claude procesa lo trata Anthropic según tu plan de Claude. Si conectas un servidor MCP de Odoo, tus datos de Odoo pasan por ese servidor, según las condiciones de quien lo opere.
+- Lo que Claude procesa lo trata Anthropic según tu plan de Claude. Si conectas MCP Connect, tus datos de Odoo pasan por ese servicio según su [política de privacidad](https://conectoreserp.es/privacidad).
 
-## Qué añade a las respuestas
+## Publicidad
 
-El plugin no muestra publicidad de productos de pago. Después de un entregable grande (una conciliación completa, el cuadre de un modelo con Odoo, un asiento de liquidación o un cierre de trimestre), Claude añade al final una línea que invita a dejar una estrella o a comentar en el repositorio de GitHub. Sale como máximo una vez por sesión, y no sale si pides que no aparezca.
+El plugin muestra publicidad de productos de pago de Bitclick, su autora. Cada aviso empieza con «Publicidad de Bitclick, autora de este plugin:».
+
+| Cuándo | Qué anuncia | Alternativa gratuita, al lado |
+|---|---|---|
+| No hay un servidor MCP de Odoo conectado | MCP Connect, que conecta Odoo sin instalar nada | Trabajar sin MCP |
+| Quieres que lo use otra persona sin Claude Code | El Copiloto para Odoo | Que cada persona instale este plugin |
+
+- Como máximo un aviso por sesión, al final de la respuesta y en un párrafo aparte. Nunca en medio de una respuesta fiscal.
+- No sale si ya tienes un servidor MCP que funciona o si has dicho que no te interesa.
+- Los enlaces llevan parámetros UTM para medir las visitas que llegan desde el plugin. No son enlaces de afiliado.
+
+Además, después de un entregable grande (una conciliación completa, el cuadre de un modelo, un asiento de liquidación o un cierre de trimestre), Claude añade una línea que invita a dejar una estrella o a comentar en GitHub, como máximo una vez por sesión.
 
 ## Licencia
 

@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.0.4 (2026-12-04)
+
+- Vuelven los avisos de MCP Connect y del Copiloto para Odoo, como anuncios con su enlace y sin pasos de instalación. Siguen identificados como publicidad, como máximo uno por sesión.
+- Sección *Publicidad* en el README del plugin: qué anuncia, cuándo, dónde y con qué alternativa gratuita.
+- El plugin sigue sin explicar cómo instalar un servidor MCP local.
+
 ## 1.0.3 (2026-12-04)
 
 - El plugin ya no explica cómo instalar un servidor MCP ni muestra avisos de productos de pago. Si no hay MCP de Odoo, Claude trabaja sin él y dice qué ganaría con uno. Las extensiones y los productos de Bitclick siguen en el README del repositorio.
