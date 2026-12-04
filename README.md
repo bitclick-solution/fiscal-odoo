@@ -153,7 +153,7 @@ El plugin no envía nada a Bitclick ni a terceros. Claude procesa las facturas y
 <summary><b>¿Qué casos fiscales cubre?</b></summary>
 <br />
 
-Los 25 casos de [`data/tratamiento.json`](data/tratamiento.json): compras y ventas nacionales, adquisiciones intracomunitarias, importación de servicios, servicios fuera de la UE, operaciones exentas, retenciones de IRPF, suplidos, abonos y facturas simplificadas. Cada caso lleva su impuesto, su posición fiscal y sus casillas. Los tipos, plazos y umbrales de [`data/normativa.json`](data/normativa.json) citan su fuente en el BOE y la fecha de verificación.
+Los 25 casos de [`data/tratamiento.json`](plugins/fiscal-odoo/data/tratamiento.json): compras y ventas nacionales, adquisiciones intracomunitarias, importación de servicios, servicios fuera de la UE, operaciones exentas, retenciones de IRPF, suplidos, abonos y facturas simplificadas. Cada caso lleva su impuesto, su posición fiscal y sus casillas. Los tipos, plazos y umbrales de [`data/normativa.json`](plugins/fiscal-odoo/data/normativa.json) citan su fuente en el BOE y la fecha de verificación.
 
 </details>
 
@@ -177,7 +177,7 @@ Si no es un error sino una duda, como un caso que el plugin no cubre, pregúntal
 
 ## Qué ejecuta y qué envía
 
-- **El plugin** son instrucciones en Markdown y datos en JSON. No incluye hooks, servidores MCP ni programas que se ejecuten solos.
+- **El plugin** (carpeta [`plugins/fiscal-odoo`](plugins/fiscal-odoo)) son instrucciones en Markdown y datos en JSON. No incluye hooks, servidores MCP ni programas que se ejecuten solos.
 - **Claude** lee los ficheros que le indicas y, si conectas un servidor MCP de Odoo, lee tu Odoo y crea borradores a través de él.
 - **Los instaladores** ejecutan `claude plugin marketplace add` y `claude plugin install`, y crean la carpeta `~/.config/fiscal-odoo/`.
 - **La extensión `mcp-local`** descarga `bitclick-odoo-mcp` 1.6.0 de PyPI con `uvx` y lo registra en Claude Code. Es software libre (MIT): su código está en [bitclicklabs/mcp-odoo](https://github.com/bitclicklabs/mcp-odoo).

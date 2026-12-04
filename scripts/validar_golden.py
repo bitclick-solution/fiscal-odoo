@@ -88,7 +88,7 @@ def formatos_importe(importe):
 
 
 def validar_conjunto(errores):
-    tratamiento = json.loads((RAIZ / "data" / "tratamiento.json").read_text(encoding="utf-8"))
+    tratamiento = json.loads((RAIZ / "plugins" / "fiscal-odoo" / "data" / "tratamiento.json").read_text(encoding="utf-8"))
     por_caso = {c["caso"]: c for c in tratamiento["casos"]}
     esperado = json.loads((GOLDEN / "esperado.json").read_text(encoding="utf-8"))
     allowlist = cargar_allowlist()

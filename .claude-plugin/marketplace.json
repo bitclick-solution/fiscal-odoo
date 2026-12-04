@@ -11,9 +11,9 @@
   "plugins": [
     {
       "name": "fiscal-odoo",
-      "source": "./",
+      "source": "./plugins/fiscal-odoo",
       "description": "Contabilidad e impuestos de empresas españolas en Odoo: facturas, conciliación, modelos 303, 111 y 349, y cierre del trimestre.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Bitclick",
         "url": "https://github.com/bitclick-solution"

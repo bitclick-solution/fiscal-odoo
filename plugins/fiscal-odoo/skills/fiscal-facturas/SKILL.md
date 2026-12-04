@@ -5,7 +5,7 @@ argument-hint: "[ruta_pdf_o_xml]"
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   category: contabilidad
 ---
 

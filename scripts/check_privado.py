@@ -46,7 +46,7 @@ DOMINIOS_PERMITIDOS = {
 }
 
 # Ids de Odoo escritos en la documentación: "(id 8)", "id: 157", "diario 9",
-# "21% S (8)" o una columna "| id |". Solo en skills/, data/ y templates/.
+# "21% S (8)" o una columna "| id |". Solo en skills/, data/ y templates/ del plugin.
 REGLAS_IDS = [
     (re.compile(r"\(\s*id\s*\d+\s*\)", re.I), "id de Odoo entre paréntesis"),
     (re.compile(r"\bids?\s*[:=]\s*\d+", re.I), "id de Odoo con valor"),
@@ -138,7 +138,7 @@ def es_documentacion_de_odoo(ruta):
         partes = ruta.resolve().relative_to(RAIZ).parts
     except ValueError:
         return True  # Fuera del repositorio: aplica todas las reglas.
-    return bool(partes) and partes[0] in {"skills", "data", "templates"}
+    return partes[:2] == ("plugins", "fiscal-odoo") and len(partes) > 2 and partes[2] in {"skills", "data", "templates"}
 
 
 def revisar(ruta, lista_privada, allowlist_nif):

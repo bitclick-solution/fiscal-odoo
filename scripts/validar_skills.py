@@ -4,7 +4,7 @@
 Uso:
     python scripts/validar_skills.py
 
-Para cada skills/*/SKILL.md comprueba que la cabecera YAML tiene name,
+Para cada plugins/fiscal-odoo/skills/*/SKILL.md comprueba que la cabecera YAML tiene name,
 description, license y metadata.version; que name coincide con la carpeta;
 que description no pasa de 1024 caracteres; y que cada ruta relativa citada
 entre comillas invertidas (`references/...`, `../../data/...`,
@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
+SKILLS = RAIZ / "plugins" / "fiscal-odoo" / "skills"
 PATRON_RUTA = re.compile(r"`((?:\.\./)+(?:data|templates)/[\w./-]+|references/[\w./-]+)`")
 
 
@@ -58,9 +59,9 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     errores = []
-    skills = sorted((RAIZ / "skills").glob("*/SKILL.md"))
+    skills = sorted(SKILLS.glob("*/SKILL.md"))
     if not skills:
-        errores.append("No hay skills en skills/*/SKILL.md")
+        errores.append("No hay skills en plugins/fiscal-odoo/skills/*/SKILL.md")
     for skill in skills:
         texto = skill.read_text(encoding="utf-8")
         cab = leer_cabecera(texto)

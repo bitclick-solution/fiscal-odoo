@@ -43,7 +43,7 @@ def main():
 
     claude = shutil.which("claude")
     if claude:
-        for ruta in (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "skills"):
+        for ruta in ("plugins/fiscal-odoo/.claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "plugins/fiscal-odoo/skills"):
             pasos.append((f"claude plugin validate {ruta}", [claude, "plugin", "validate", ruta, "--strict"]))
     else:
         print("Aviso. Claude Code no está instalado: se omite claude plugin validate.")

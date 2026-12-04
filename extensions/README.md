@@ -7,6 +7,17 @@ El plugin funciona sin conexión a Odoo. Para que Claude lea Odoo y cree borrado
 | `mcp-local` | `bitclick-odoo-mcp`, la edición comunitaria de `odoo-mcp`, en tu equipo. Gratis | [uv](https://docs.astral.sh/uv/getting-started/installation/) y un usuario de Odoo con clave de API |
 | `mcp-connect` | Nada: conecta MCP Connect, el servidor alojado de Conectores ERP. De pago, con prueba gratuita. Publicidad de Bitclick, autora de este plugin. | Una cuenta de [MCP Connect](https://conectoreserp.es/?utm_source=github&utm_medium=plugin&utm_campaign=fiscal-odoo&utm_content=extensiones#precios), con la URL de tu organización y su clave |
 
+## Descargar los instaladores
+
+Los instaladores están en el repositorio del plugin, no en el plugin instalado. Clona el repositorio y entra en la carpeta de la extensión que elijas:
+
+```bash
+git clone https://github.com/bitclick-solution/fiscal-odoo.git
+cd fiscal-odoo/extensions/mcp-local
+```
+
+Si no usas Git, descarga el ZIP desde **Code > Download ZIP** en [la página del repositorio](https://github.com/bitclick-solution/fiscal-odoo) y descomprímelo.
+
 ## Instalar
 
 Ejecuta el instalador en tu terminal, desde la carpeta de la extensión. Los dos piden credenciales: no se los pases a Claude.

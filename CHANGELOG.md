@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.0.1 (2026-12-04)
+
+- El plugin está en `plugins/fiscal-odoo`, para el directorio de plugins de Claude: esa carpeta solo tiene Markdown, JSON y el icono. El marketplace `bitclick` sigue en la raíz, así que la instalación no cambia.
+- Icono del plugin en `.claude-plugin/icon.png`.
+- Los instaladores de `extensions/` se descargan del repositorio: la skill `fiscal-odoo` da su enlace en lugar de una ruta local.
+- La plantilla CSV de extracto bancario pasa a `fiscal-conciliacion/references/extracto-csv.md`.
+
 ## 1.0.0 (2026-12-04)
 
 - README completo: demo, comparativa, preguntas frecuentes y qué ejecuta y qué envía cada pieza.

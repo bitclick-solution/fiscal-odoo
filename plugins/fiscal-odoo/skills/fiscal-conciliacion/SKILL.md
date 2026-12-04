@@ -5,7 +5,7 @@ argument-hint: "[ruta_extracto]"
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   category: contabilidad
 ---
 
@@ -22,7 +22,7 @@ El flujo es: extracto → importación → emparejado → cuentas → verificaci
 
 1. **Elige el formato** según `odoo.importacion_extractos` del perfil:
    - **Norma 43** (módulo `l10n_es_account_statement_import_n43`): el formato que dan casi todos los bancos españoles. Es la opción preferida: trae el saldo inicial y el final.
-   - **CSV** (módulo `account_statement_import_sheet_file`): usa la plantilla `../../templates/extracto.csv`. Cabeceras sin tildes y delimitador coma: `Fecha,Descripcion,Contraparte,Importe,Saldo`. Una cabecera con tilde hace fallar la importación.
+   - **CSV** (módulo `account_statement_import_sheet_file`): usa el formato de `references/extracto-csv.md`. Cabeceras sin tildes y delimitador coma: `Fecha,Descripcion,Contraparte,Importe,Saldo`. Una cabecera con tilde hace fallar la importación.
    - **Excel**: solo si está instalado el módulo de hojas de cálculo para XLSX.
 2. **Comprueba el saldo inicial:** debe ser el saldo real del extracto antes de la primera línea.
 3. **El usuario importa el fichero** en **Contabilidad > Banco > Importar extracto**, salvo que el servidor MCP permita adjuntar e importar.

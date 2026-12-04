@@ -9,7 +9,7 @@ Las contribuciones son bienvenidas: errores de criterio fiscal, casos que faltan
 
 ## Cambiar una regla fiscal
 
-1. Cambia la regla en la skill o en `data/tratamiento.json`.
+1. Cambia la regla en la skill o en `data/tratamiento.json`. El plugin está en `plugins/fiscal-odoo`.
 2. Si cambia un tipo, un plazo o un umbral, actualiza `data/normativa.json` con `fuente`, `url` y `verificado_el`.
 3. Añade o ajusta un caso en `tests/golden/`: el documento en `docs/` y el resultado en `esperado.json`.
 4. Ejecuta las comprobaciones.

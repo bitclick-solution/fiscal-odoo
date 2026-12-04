@@ -5,7 +5,7 @@ __pycache__/
 
 # Perfiles y datos de empresas reales: nunca en el repositorio
 perfil*.json
-!templates/perfil.ejemplo.json
+!plugins/fiscal-odoo/templates/perfil.ejemplo.json
 *.n43
 *.q43
 extractos/
