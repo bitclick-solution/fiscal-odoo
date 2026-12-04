@@ -5,7 +5,7 @@ argument-hint: "[303|111|349] [AAAA-NT]"
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   category: contabilidad
 ---
 

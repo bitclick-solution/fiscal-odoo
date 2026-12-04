@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.0.2 (2026-12-04)
+
+- Sección *Privacidad* en el README del plugin: qué datos lee y guarda, y adónde van. `plugin.json` la enlaza con `privacyPolicyUrl`.
+
 ## 1.0.1 (2026-12-04)
 
 - El plugin está en `plugins/fiscal-odoo`, para el directorio de plugins de Claude: esa carpeta solo tiene Markdown, JSON y el icono. El marketplace `bitclick` sigue en la raíz, así que la instalación no cambia.

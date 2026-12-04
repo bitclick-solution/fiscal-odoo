@@ -5,7 +5,7 @@ argument-hint: "[comando] [argumentos]"
 user-invocable: true
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   category: contabilidad
 ---
 

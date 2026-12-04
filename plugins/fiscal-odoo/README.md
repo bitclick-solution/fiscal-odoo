@@ -27,6 +27,13 @@ El plugin funciona sin conexión a Odoo: Claude clasifica la factura y te dice q
 
 Instrucciones en Markdown y datos en JSON. El plugin no incluye hooks, servidores MCP ni programas que se ejecuten solos. Guarda el perfil de tu empresa en `~/.config/fiscal-odoo/`.
 
+## Privacidad
+
+- Bitclick no recibe ningún dato: el plugin no tiene servidor propio ni telemetría.
+- Claude lee los ficheros que le indicas, como facturas y extractos. Si conectas un servidor MCP de Odoo, lee tu Odoo y crea borradores a través de él después de que apruebes cada escritura. Esos datos incluyen nombres, NIF y direcciones de tus clientes y proveedores.
+- El plugin guarda el perfil de tu empresa en tu equipo, en `~/.config/fiscal-odoo/perfil.json`: nombre, NIF y configuración contable. No guarda credenciales.
+- Lo que Claude procesa lo trata Anthropic según tu plan de Claude. Si conectas MCP Connect, tus datos de Odoo pasan por ese servicio según su [política de privacidad](https://conectoreserp.es/privacidad).
+
 ## Licencia
 
 [MIT](LICENSE). Código, documentación y forma de contribuir en [bitclick-solution/fiscal-odoo](https://github.com/bitclick-solution/fiscal-odoo).
