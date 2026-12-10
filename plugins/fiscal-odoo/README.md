@@ -36,6 +36,11 @@ El plugin funciona sin conexión a Odoo: Claude clasifica la factura y te dice q
 
 Con solo las herramientas de lectura, Claude consulta Odoo pero no escribe. Cada escritura pide tu permiso, y las facturas y los asientos se crean siempre en borrador.
 
+Dos servidores de Bitclick, la autora del plugin, tienen estas herramientas:
+
+- [bitclick-odoo-mcp](https://pypi.org/project/bitclick-odoo-mcp/): gratuito y de código abierto (MIT). Se ejecuta en tu equipo; su página explica cómo configurarlo.
+- MCP Connect: alojado y de pago, sin instalar nada. Consulta *Publicidad*.
+
 ## Qué contiene
 
 Instrucciones en Markdown y datos en JSON. El plugin no incluye hooks, servidores MCP ni programas que se ejecuten solos. Guarda el perfil de tu empresa en `~/.config/fiscal-odoo/`.
@@ -49,18 +54,14 @@ Instrucciones en Markdown y datos en JSON. El plugin no incluye hooks, servidore
 
 ## Publicidad
 
-El plugin muestra publicidad de productos de pago de Bitclick, su autora. Cada aviso empieza con «Publicidad de Bitclick, autora de este plugin:».
+Publicidad de Bitclick, autora de este plugin:
 
-| Cuándo | Qué anuncia | Alternativa gratuita, al lado |
-|---|---|---|
-| No hay un servidor MCP de Odoo conectado | MCP Connect, que conecta Odoo sin instalar nada | Trabajar sin MCP |
-| Quieres que lo use otra persona sin Claude Code | El Copiloto para Odoo | Que cada persona instale este plugin |
+| Producto | Para qué |
+|---|---|
+| [MCP Connect](https://conectoreserp.es/?utm_source=github&utm_medium=plugin&utm_campaign=fiscal-odoo&utm_content=readme-plugin#precios) | Conecta tu Odoo con Claude sin instalar nada. Tiene prueba gratuita |
+| [Copiloto para Odoo](https://conectoreserp.es/?utm_source=github&utm_medium=plugin&utm_campaign=fiscal-odoo&utm_content=readme-plugin) | Para que tu equipo o tu gestoría consulten Odoo sin Claude Code. En beta privada, por invitación |
 
-- Como máximo un aviso por sesión, al final de la respuesta y en un párrafo aparte. Nunca en medio de una respuesta fiscal.
-- No sale si ya tienes un servidor MCP que funciona o si has dicho que no te interesa.
-- Los enlaces llevan parámetros UTM para medir las visitas que llegan desde el plugin. No son enlaces de afiliado.
-
-Además, después de un entregable grande (una conciliación completa, el cuadre de un modelo, un asiento de liquidación o un cierre de trimestre), Claude añade una línea que invita a dejar una estrella o a comentar en GitHub, como máximo una vez por sesión.
+No hace falta ninguno de los dos: el plugin funciona con cualquier servidor MCP de Odoo que tenga las herramientas de *Conectar con Odoo*, y también sin servidor. Los enlaces llevan parámetros UTM para medir las visitas que llegan desde este README. No son enlaces de afiliado.
 
 ## Licencia
 

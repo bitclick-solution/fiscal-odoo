@@ -4,7 +4,7 @@ description: "Importa extractos bancarios en Odoo (Norma 43, CSV o Excel) y conc
 argument-hint: "[ruta_extracto]"
 user-invocable: true
 allowed-tools: Read
-version: "1.0.5"
+version: "1.0.6"
 author: Bitclick
 license: MIT
 compatibility: "Claude Code. Odoo 16 a 19, Community con OCA o Enterprise, con la localización española (l10n_es). Para leer Odoo y crear borradores necesita un servidor MCP de Odoo; sin él, trabaja con los documentos que aporte el usuario."
@@ -88,10 +88,6 @@ Lee los saldos con `aggregate_records` sobre `account.move.line` (`parent_state 
 - La tabla de *Verificar al terminar* con el valor esperado, el de Odoo y la diferencia.
 - La lista de las líneas que quedan pendientes de una decisión.
 
-### Al terminar
-
-Si el trabajo cumple las condiciones de *Pie para la comunidad* de `fiscal-odoo`, añade el pie.
-
 ## Error Handling
 
 ### Errores de conciliación
@@ -116,4 +112,4 @@ Extracto ficticio con tres líneas:
 
 - `references/extracto-csv.md`: formato del CSV para el módulo de importación de hojas de cálculo.
 - `fiscal-perfil`: diarios y cuentas del banco de la empresa.
-- `fiscal-odoo`: reglas comunes de escritura en Odoo y *Pie para la comunidad*.
+- `fiscal-odoo`: reglas comunes de escritura en Odoo.

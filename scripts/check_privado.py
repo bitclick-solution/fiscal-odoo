@@ -39,6 +39,7 @@ DOMINIOS_PERMITIDOS = {
     "boe.es", "agenciatributaria.gob.es", "agenciatributaria.es", "europa.eu",
     "odoo.com", "odoo-community.org",
     "astral.sh", "python.org", "opensource.org", "choosealicense.com",
+    "pypi.org",  # bitclick-odoo-mcp, en «Conectar con Odoo» del README del plugin
     "example.com", "example.org", "example.net", "ejemplo.es",
     "img.shields.io",  # insignias del README
     "bitclick.solutions",  # web de la autora, en «Más de Bitclick»

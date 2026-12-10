@@ -1,5 +1,13 @@
 # Cambios
 
+## 1.0.6 (2026-12-10)
+
+- El plugin ya no muestra anuncios ni pide estrellas mientras trabaja. Salen de `fiscal-odoo` los avisos de MCP Connect y del Copiloto para Odoo y la línea que invitaba a dejar una estrella en GitHub; las demás skills dejan de citarla. Es la condición del marketplace Tons of Skills para listar el plugin.
+- Si no hay servidor MCP de Odoo, Claude dice qué ganarías con uno y remite al README del plugin.
+- La sección *Publicidad* del README del plugin describe MCP Connect y el Copiloto para Odoo. Es el único sitio donde aparecen.
+- *Conectar con Odoo*, en el README del plugin, cita dos servidores con las herramientas que usa: `bitclick-odoo-mcp` (PyPI, gratuito y MIT) y MCP Connect.
+- `fiscal-facturas` puede ejecutar `pdftotext` sin pedir permiso cada vez. Cualquier otro comando y cada escritura en Odoo siguen necesitando tu permiso.
+
 ## 1.0.5 (2026-12-04)
 
 - Las seis skills siguen el estándar del marketplace Tons of Skills. La cabecera añade `allowed-tools`, `version`, `author`, `compatibility` y `tags`, y el cuerpo se ordena en siete secciones: Overview, Prerequisites, Instructions, Output, Error Handling, Examples y Resources. Las instrucciones no cambian; cada skill gana un ejemplo y una sección de errores.

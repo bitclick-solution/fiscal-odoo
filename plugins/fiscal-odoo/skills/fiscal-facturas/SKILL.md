@@ -3,8 +3,8 @@ name: fiscal-facturas
 description: "Registra en Odoo, en borrador, facturas recibidas y emitidas de una empresa española: lee el PDF o el XML, decide si es factura, abono, simplificada o no factura, comprueba emisor y destinatario, asigna el caso fiscal de cada línea (IVA 21/10/4 %, exenta, no sujeta, intracomunitaria, importación de servicios con inversión del sujeto pasivo, retención de IRPF) y la cuenta del PGC, cuadra los importes y crea la factura. Úsala cuando el usuario pida registrar, revisar o corregir una factura en Odoo, o pregunte qué IVA o qué retención lleva una factura."
 argument-hint: "[ruta_pdf_o_xml]"
 user-invocable: true
-allowed-tools: Read
-version: "1.0.5"
+allowed-tools: Read, Bash(pdftotext:*)
+version: "1.0.6"
 author: Bitclick
 license: MIT
 compatibility: "Claude Code. Odoo 16 a 19, Community con OCA o Enterprise, con la localización española (l10n_es). Para leer Odoo y crear borradores necesita un servidor MCP de Odoo; sin él, trabaja con los documentos que aporte el usuario."
@@ -28,7 +28,7 @@ Cubre facturas recibidas y emitidas: qué tipo de documento es, el caso fiscal d
 - El perfil de la empresa (`~/.config/fiscal-odoo/perfil.json`). Si no existe, ejecuta antes `fiscal-perfil`. Sin perfil puedes clasificar, pero no crear nada en Odoo.
 - Lee `references/tratamiento.md` (casos fiscales), `references/validez-factura.md` (qué es una factura) y `references/cuentas-pgc.md` (cuentas).
 - `../../data/tratamiento.json` da el impuesto y la posición fiscal de cada caso.
-- Lee el documento, las referencias y los datos con `Read`.
+- Lee el documento, las referencias y los datos con `Read`. Para un PDF, `pdftotext` (de Poppler) extrae el texto sin pedir permiso cada vez; cualquier otro comando lo pide.
 
 ## Instructions
 

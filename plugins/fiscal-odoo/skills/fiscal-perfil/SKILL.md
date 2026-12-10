@@ -4,7 +4,7 @@ description: "Crea o revisa el perfil fiscal y contable de una empresa en Odoo p
 argument-hint: "[nombre_corto_empresa]"
 user-invocable: true
 allowed-tools: Read, Glob
-version: "1.0.5"
+version: "1.0.6"
 author: Bitclick
 license: MIT
 compatibility: "Claude Code. Odoo 16 a 19, Community con OCA o Enterprise, con la localización española (l10n_es). Para leer Odoo y crear borradores necesita un servidor MCP de Odoo; sin él, trabaja con los documentos que aporte el usuario."

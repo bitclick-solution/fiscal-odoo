@@ -4,7 +4,7 @@ description: "Prepara, cuadra y contabiliza los modelos 303 (IVA), 111 (retencio
 argument-hint: "[303|111|349] [AAAA-NT]"
 user-invocable: true
 allowed-tools: Read
-version: "1.0.5"
+version: "1.0.6"
 author: Bitclick
 license: MIT
 compatibility: "Claude Code. Odoo 16 a 19, Community con OCA o Enterprise, con la localización española (l10n_es). Para leer Odoo y crear borradores necesita un servidor MCP de Odoo; sin él, trabaja con los documentos que aporte el usuario."
@@ -144,10 +144,6 @@ Si hay casos `ISP_INTRACOM_S`, `ISP_INTRACOM_G`, `VENTA_UE_S` o `VENTA_UE_G` en 
 | Operaciones intracomunitarias | 349 revisado si aplica |
 | Banco | Igual al extracto |
 
-### Al terminar
-
-Si el trabajo cumple las condiciones de *Pie para la comunidad* de `fiscal-odoo`, añade el pie.
-
 ## Error Handling
 
 - Si no puedes leer el informe del modelo en Odoo por permisos, pide al usuario las casillas del PDF, como indica la regla 8 de `fiscal-odoo`.
@@ -169,4 +165,4 @@ Datos ficticios de un 3T:
 - `../../data/normativa.json`: plazos, tipos y umbrales con fuente y fecha de verificación.
 - `../../data/tratamiento.json`: casillas de cada caso fiscal.
 - `fiscal-facturas` y `fiscal-conciliacion`: registrar las facturas que faltan y conciliar el banco antes de cuadrar.
-- `fiscal-odoo`: reglas comunes de escritura en Odoo y *Pie para la comunidad*.
+- `fiscal-odoo`: reglas comunes de escritura en Odoo.

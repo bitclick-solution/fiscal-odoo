@@ -4,7 +4,7 @@ description: "Recorre la lista de comprobación del cierre de un trimestre en Od
 argument-hint: "[AAAA-NT]"
 user-invocable: true
 allowed-tools: Read, Glob
-version: "1.0.5"
+version: "1.0.6"
 author: Bitclick
 license: MIT
 compatibility: "Claude Code. Odoo 16 a 19, Community con OCA o Enterprise, con la localización española (l10n_es). Para leer Odoo y crear borradores necesita un servidor MCP de Odoo; sin él, trabaja con los documentos que aporte el usuario."
@@ -51,10 +51,6 @@ Recuerda al usuario los modelos anuales que tenga en `fiscal.modelos` (347, 390,
 
 Al final, presenta una tabla con el estado de cada punto: correcto, pendiente o problema.
 
-### Al terminar
-
-Si el trabajo cumple las condiciones de *Pie para la comunidad* de `fiscal-odoo`, añade el pie.
-
 ## Error Handling
 
 - Si un punto no se puede comprobar, porque no hay MCP o faltan permisos o datos, márcalo como pendiente y di qué falta para comprobarlo.
@@ -75,4 +71,4 @@ Tabla ficticia de un cierre del 3T:
 
 - `../../data/normativa.json`: plazos de cada modelo.
 - `fiscal-facturas`, `fiscal-conciliacion` y `fiscal-modelos`: las sub-skills que resuelven cada punto.
-- `fiscal-odoo`: *Pie para la comunidad*.
+- `fiscal-odoo`: reglas comunes de escritura en Odoo.
