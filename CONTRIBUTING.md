@@ -2,6 +2,12 @@
 
 Las contribuciones son bienvenidas: errores de criterio fiscal, casos que faltan, mejoras de las skills y compatibilidad con más versiones de Odoo.
 
+## Por dónde empezar
+
+Los [issues con la etiqueta `good first issue`](https://github.com/bitclick-solution/fiscal-odoo/labels/good%20first%20issue) son un buen primer paso. Muchos piden un caso de prueba para un caso fiscal que aún no tiene ninguno: una factura ficticia en `tests/golden/docs/` y su resultado en `tests/golden/esperado.json`, como `G01`.
+
+Para dudas de criterio, abre una [discusión](https://github.com/bitclick-solution/fiscal-odoo/discussions).
+
 ## Antes de empezar
 
 - **Nunca uses datos reales.** Ni NIF, ni importes, ni nombres de clientes o proveedores en issues, pull requests o casos de prueba. Usa los NIF de `tests/golden/nif_ficticios.txt` o añade uno ficticio con el dígito de control correcto.

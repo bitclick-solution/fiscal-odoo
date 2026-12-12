@@ -25,7 +25,19 @@
   <img src="https://img.shields.io/badge/Odoo-19-714B67" alt="Probado con Odoo 19" />
 </p>
 
+<p align="center">
+  <img src="assets/demo.svg" width="900" alt="Sesión de Claude Code con /fiscal-odoo factura sobre una factura irlandesa sin IVA. Claude propone el caso de inversión del sujeto pasivo, el impuesto 21% UE S, las casillas 10, 11, 36 y 37 del 303 y el modelo 349, pide permiso para tres escrituras y, tras el sí, muestra el asiento del borrador" />
+</p>
+
 **Fiscalidad española para Odoo es un plugin gratuito de Claude Code que registra tus facturas en Odoo con el IVA y la retención correctos, concilia el banco y cuadra los modelos 303, 111 y 349 antes de que los presentes.** Todo queda en borrador para que una persona lo revise.
+
+Instálalo desde la terminal con un solo comando (bash, zsh o PowerShell):
+
+```shell
+claude plugin marketplace add bitclick-solution/fiscal-odoo; claude plugin install fiscal-odoo@bitclick
+```
+
+Para las demás formas de instalarlo, consulta [*Instalar*](#instalar).
 
 Hace el trabajo que más errores da en el trimestre:
 
@@ -38,9 +50,7 @@ Hace el trabajo que más errores da en el trimestre:
 
 ## Demo
 
-Una factura de software de un proveedor irlandés, sin IVA, registrada en el Odoo de demostración de `tests/odoo-demo`. Claude reconoce la inversión del sujeto pasivo, elige el impuesto de la localización española, te pide permiso y crea el contacto, el borrador y una nota en el historial. La factura la confirmas tú. Los datos son ficticios y la sesión está resumida.
-
-<img src="assets/demo.svg" width="900" alt="Sesión de Claude Code con /fiscal-odoo factura sobre una factura irlandesa sin IVA. Claude propone el caso de inversión del sujeto pasivo, el impuesto 21% UE S, las casillas 10, 11, 36 y 37 del 303 y el modelo 349, pide permiso para tres escrituras y, tras el sí, muestra el asiento del borrador" />
+La animación de la demo registra una factura de software de un proveedor irlandés, sin IVA, en el Odoo de demostración de `tests/odoo-demo`. Claude reconoce la inversión del sujeto pasivo, elige el impuesto de la localización española, te pide permiso y crea el contacto, el borrador y una nota en el historial. La factura la confirmas tú. Los datos son ficticios y la sesión está resumida.
 
 Así queda en Odoo: la factura en borrador, con el impuesto `21% UE S` y la nota del plugin en el historial.
 
@@ -50,7 +60,13 @@ Así queda en Odoo: la factura en borrador, con el impuesto `21% UE S` y la nota
 
 Necesitas [Claude Code](https://code.claude.com/docs/en/setup).
 
-En Claude Code, ejecuta:
+Desde la terminal, con un solo comando:
+
+```shell
+claude plugin marketplace add bitclick-solution/fiscal-odoo; claude plugin install fiscal-odoo@bitclick
+```
+
+Dentro de Claude Code, ejecuta:
 
 ```text
 /plugin marketplace add bitclick-solution/fiscal-odoo
