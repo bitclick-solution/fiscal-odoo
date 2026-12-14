@@ -36,14 +36,13 @@ El plugin funciona sin conexión a Odoo: Claude clasifica la factura y te dice q
 
 Con solo las herramientas de lectura, Claude consulta Odoo pero no escribe. Cada escritura pide tu permiso, y las facturas y los asientos se crean siempre en borrador.
 
-Dos servidores de Bitclick, la autora del plugin, tienen estas herramientas:
-
-- [bitclick-odoo-mcp](https://pypi.org/project/bitclick-odoo-mcp/): gratuito y de código abierto (MIT). Se ejecuta en tu equipo; su página explica cómo configurarlo.
-- MCP Connect: alojado y de pago, sin instalar nada. Consulta *Publicidad*.
+Bitclick, la autora del plugin, mantiene dos servidores con estas herramientas: uno gratuito y de código abierto que se ejecuta en tu equipo, y MCP Connect, alojado y de pago. Los dos se describen en *Conectar con Odoo*, en el [README del repositorio](https://github.com/bitclick-solution/fiscal-odoo#conectar-con-odoo). MCP Connect también aparece en *Publicidad*.
 
 ## Qué contiene
 
 Instrucciones en Markdown y datos en JSON. El plugin no incluye hooks, servidores MCP ni programas que se ejecuten solos. Guarda el perfil de tu empresa en `~/.config/fiscal-odoo/`.
+
+Las skills solo leen ficheros sin pedir permiso. Para leer una factura en PDF, Claude usa `pdftotext` (de Poppler) si lo tienes instalado, y Claude Code te pide permiso antes de ejecutarlo. Si no lo das, Claude lee el PDF directamente. Cualquier otro comando y cada escritura en Odoo también piden tu permiso.
 
 ## Privacidad
 

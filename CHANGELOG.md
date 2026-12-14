@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.0.7 (2026-12-21)
+
+- Las skills solo leen ficheros sin pedir permiso (`Read` y `Glob`). `fiscal-facturas` deja de permitir `Bash(pdftotext:*)`, así que Claude Code te pide permiso antes de ejecutar `pdftotext`. El directorio de plugins de Claude solo acepta permisos más amplios de organizaciones verificadas.
+- Si no das permiso para `pdftotext` o no está instalado, Claude lee el PDF directamente y no lo vuelve a intentar, también cuando registras la factura con `/fiscal-odoo factura`.
+- El README del plugin remite a *Conectar con Odoo*, en el README del repositorio, para los servidores MCP de Bitclick, en vez de enlazarlos.
+
 ## 1.0.6 (2026-12-10)
 
 - El plugin ya no muestra anuncios ni pide estrellas mientras trabaja. Salen de `fiscal-odoo` los avisos de MCP Connect y del Copiloto para Odoo y la línea que invitaba a dejar una estrella en GitHub; las demás skills dejan de citarla. Es la condición del marketplace Tons of Skills para listar el plugin.

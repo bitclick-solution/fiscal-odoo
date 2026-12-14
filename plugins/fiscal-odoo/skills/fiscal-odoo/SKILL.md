@@ -4,7 +4,7 @@ description: "Contabilidad y fiscalidad española en Odoo 16 a 19 (Community con
 argument-hint: "[comando] [argumentos]"
 user-invocable: true
 allowed-tools: Read, Glob
-version: "1.0.6"
+version: "1.0.7"
 author: Bitclick
 license: MIT
 compatibility: "Claude Code. Odoo 16 a 19, Community con OCA o Enterprise, con la localización española (l10n_es). Para leer Odoo y crear borradores necesita un servidor MCP de Odoo; sin él, trabaja con los documentos que aporte el usuario."
